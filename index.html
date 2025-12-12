@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Live Poll</title>
+<style>
+  body {
+    margin: 0;
+    padding: 10px;
+    background: rgba(0,0,0,0); /* transparent for overlay */
+    font-family: Arial, sans-serif;
+  }
+
+  .poll-box {
+    width: 350px;
+    background: rgba(0,0,0,0.3);
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .question {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 10px;
+  }
+
+  .option {
+    margin: 5px 0;
+    padding: 5px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .option:hover {
+    background: rgba(255,255,255,0.2);
+  }
+
+  .bar {
+    height: 18px;
+    border-radius: 6px;
+    margin-left: 10px;
+    transition: width 0.5s;
+  }
+
+  .option1 { background: #00ffff; }
+  .option2 { background: #ff00ff; }
+  .option3 { background: #ffd700; }
+  .option4 { background: #00ff00; }
+</style>
+</head>
+<body>
+
+<div class="poll-box">
+  <div class="question" id="question">Which activity do you love most in The Villages?</div>
+
+  <div class="option" onclick="vote(0)">Golf <div class="bar option1" style="width:0%"></div></div>
+  <div class="option" onclick="vote(1)">Swimming <div class="bar option2" style="width:0%"></div></div>
+  <div class="option" onclick="vote(2)">Shopping <div class="bar option3" style="width:0%"></div></div>
+  <div class="option" onclick="vote(3)">Social Events <div class="bar option4" style="width:0%"></div></div>
+</div>
+
+<script>
+let results = [0,0,0,0];
+
+function updateBars() {
+  const total = results.reduce((a,b)=>a+b,0);
+  const bars = document.querySelectorAll('.bar');
+  bars.forEach((bar,i)=>{
+    const percent = total ? (results[i]/total*100).toFixed(0) : 0;
+    bar.style.width = percent + '%';
+  });
+}
+
+function vote(index) {
+  results[index] += 1;
+  updateBars();
+}
+
+// Optional: simulate live votes
+setInterval(()=>{
+  const randomIndex = Math.floor(Math.random()*results.length);
+  results[randomIndex] += Math.floor(Math.random()*2);
+  updateBars();
+},3000);
+
+// Example: you can dynamically change the question/options via JS if needed
+</script>
+
+</body>
+</html>
